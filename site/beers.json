@@ -1,0 +1,66 @@
+[
+  {
+    "tap": 1,
+    "type": "beer",
+    "name": "Santa Paws Holiday Ale",
+    "style": "Winter Seasonal Beer",
+    "abv": "6.7%",
+    "ibu": "76",
+    "description": "Chocolate, coffee, and roasted malt flavors",
+    "image": "santapaws.png",
+    "handle": "santapaws.png"
+  },
+  {
+    "tap": 2,
+    "type": "beer",
+    "name": "Maple Imperial Brown",
+    "style": "American Brown Ale",
+    "abv": "6.8%",
+    "ibu": "55",
+    "description": "Pine, citrus, and classic hop bitterness",
+    "image": "imperialbrown.png",
+    "handle": "imperialbrown.png"
+  },
+  {
+    "tap": 3,
+    "type": "beer",
+    "name": "Orange Trail Honey Wheat",
+    "style": "American Wheat Beer",
+    "abv": "5.4%",
+    "ibu": "20",
+    "description": "Orange zest, honey, and refreshing wheat malt",
+    "image": "orangetrail.png",
+    "handle": "orangetrail.png"
+  },
+  {
+    "tap": 4,
+    "type": "beer",
+    "name": "Oktoberfest",
+    "style": "Märzen",
+    "abv": "5.8%",
+    "ibu": "24",
+    "description": "Rich Munich malt, toasted bread, and smooth finish",
+    "image": "oktoberfest.png",
+    "handle": "oktoberfest.png"
+  },
+  {
+    "tap": 5,
+    "type": "soda",
+    "name": "Holiday Fizz",
+    "style": "Soda",
+    "abv": "0.0%",
+    "description": "Refreshing holiday soda",
+    "image": "holidayfizz.jpeg",
+    "handle": "holidayfizz.jpeg"
+  },
+  {
+    "tap": 6,
+    "type": "sparkling_water",
+    "name": "Strawberry Lime Sparkling Water",
+    "style": "Water",
+    "abv": "0.0%",
+    "description": "Cold filtered sparkling water",
+    "image": "strawberrylime.jpg",
+    "handle": "strawberrylime.jpg"
+  }
+]
