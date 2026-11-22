@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hoppy Journey Brewing — Current Tap List. Pacific Northwest Craft Brewery featuring rotating seasonal beers, sodas, and sparkling waters.">
+  <meta name="theme-color" content="#1a1a18">
+  <title>Hoppy Journey Brewing — Tap List</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logo.png">
+  <link rel="apple-touch-icon" href="assets/images/logo.png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json" id="structured-data">
+  {
+    "@context": "https://schema.org",
+    "@type": "Brewery",
+    "name": "Hoppy Journey Brewing",
+    "description": "Pacific Northwest Craft Brewery",
+    "url": "https://hoppyjourneybrewing.com",
+    "logo": "assets/images/logo.png"
+  }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="header-content">
+      <a href="/" class="logo-link" aria-label="Hoppy Journey Brewing Home">
+        <img
+          src="assets/images/logo.png"
+          alt=""
+          class="brewery-logo"
+          aria-hidden="true"
+        >
+      </a>
+      <h1 class="site-title">Hoppy Journey Brewing</h1>
+      <p class="site-tagline">Pacific Northwest Craft Brewery</p>
+      <hr class="divider" aria-hidden="true">
+      <p class="last-updated" id="last-updated" aria-live="polite">Loading tap list…</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="taplist-section" role="main" aria-label="Current Tap List">
+    <div class="container">
+      <!-- Loading State -->
+      <div class="loading" id="loading" role="status" aria-live="polite" aria-busy="true">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading current taps…</p>
+      </div>
+
+      <!-- Error State -->
+      <div class="error-state" id="error-state" style="display: none;" role="alert">
+        <h2>Unable to Load Tap List</h2>
+        <p></p>
+        <button class="btn btn-primary" onclick="window.TaplistApp?.refresh()">Retry</button>
+      </div>
+
+      <!-- Tap Grid -->
+      <div class="tap-grid" id="tap-grid" role="list" aria-label="Beers on tap" style="display: none;"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-content">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="admin.html" class="footer-link">Tap List Editor</a>
+        <a href="#" class="footer-link">Our Story</a>
+        <a href="#" class="footer-link">Visit Us</a>
+        <a href="#" class="footer-link">Contact</a>
+      </nav>
+      <p class="footer-copyright">&copy; <span id="year"></span> Hoppy Journey Brewing. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Admin Link (fixed bottom-right) -->
+  <a href="admin.html" class="admin-link" aria-label="Open tap list editor">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+    </svg>
+    <span>Edit Taps</span>
+  </a>
+
+  <!-- Application Script -->
+  <script src="assets/js/app.js"></script>
+
+  <!-- Inline script for year -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
