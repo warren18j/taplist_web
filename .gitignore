@@ -11,21 +11,15 @@ __pycache__/
 ~$*.docx
 
 # Admin interface (not for public repo)
-site/admin.html
-site/assets/css/admin.css
-site/assets/js/admin.js
+admin.html
+assets/css/admin.css
+assets/js/admin.js
 
 # Original Flask project
 app.py
 templates/
 static/
-beers.json
 beers copy.json
 optimize_images.py
 taplist_web/
-
-# Allow site/beers.json (public data)
-!site/beers.json
-
-# Keep only site/ folder for public
-# (we'll track site/ contents except admin.html)
+site/
