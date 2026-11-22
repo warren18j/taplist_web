@@ -30,7 +30,7 @@
   <!-- Header -->
   <header class="site-header" role="banner">
     <div class="header-content">
-      <a href="/" class="logo-link" aria-label="Hoppy Journey Brewing Home">
+      <a href="index.html" class="logo-link" aria-label="Hoppy Journey Brewing Home">
         <img
           src="assets/images/logo.png"
           alt=""
@@ -70,7 +70,6 @@
   <footer class="site-footer" role="contentinfo">
     <div class="footer-content">
       <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="admin.html" class="footer-link">Tap List Editor</a>
         <a href="#" class="footer-link">Our Story</a>
         <a href="#" class="footer-link">Visit Us</a>
         <a href="#" class="footer-link">Contact</a>
@@ -80,15 +79,74 @@
   </footer>
 
   <!-- Admin Link (fixed bottom-right) -->
-  <a href="admin.html" class="admin-link" aria-label="Open tap list editor">
+  <button id="btn-admin-access" class="admin-link" aria-label="Open tap list editor" style="border: none; cursor: pointer;">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
       <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
     </svg>
     <span>Edit Taps</span>
-  </a>
+  </button>
 
-  <!-- Application Script -->
+  <!-- Login Dialog -->
+  <dialog id="login-dialog" class="modal">
+    <div class="modal-content">
+      <h3>Admin Access</h3>
+      <p>Please enter the password to manage the tap list.</p>
+      <form id="login-form">
+        <div class="field-group" style="margin-bottom: var(--space-4);">
+          <input type="password" id="admin-password" placeholder="Password" required style="width: 100%; padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.1); background: var(--color-charcoal); color: var(--color-cream);">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('login-dialog').close()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  
+
+<!-- Admin Access Script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const adminBtn = document.getElementById('btn-admin-access');
+  const loginDialog = document.getElementById('login-dialog');
+  if (!adminBtn || !loginDialog) return;
+
+  // Check if a password is set
+  const passwordSet = localStorage.getItem('hoppy-admin-password-v1');
+  const loggedIn = localStorage.getItem('hoppy-admin-logged-in');
+
+  adminBtn.addEventListener('click', () => {
+    if (passwordSet && !loggedIn) {
+      loginDialog.showModal();
+    } else {
+      window.location.href = 'admin.html';
+    }
+  });
+
+  // Handle login form submission
+  const loginForm = loginDialog.querySelector('form');
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const pwd = loginDialog.querySelector('input').value;
+    if (pwd === passwordSet) {
+      localStorage.setItem('hoppy-admin-logged-in', '1');
+      loginDialog.close();
+      window.location.href = 'admin.html';
+    } else {
+      alert('Incorrect password. Try again or set a new one in the admin page.');
+      loginDialog.querySelector('input').value = '';
+    }
+  });
+
+  // Handle Cancel button
+  loginDialog.querySelector('.btn-secondary').addEventListener('click', () => loginDialog.close());
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+});
+</script>
+<!-- Application Script -->
   <script src="assets/js/app.js"></script>
 
   <!-- Inline script for year -->
