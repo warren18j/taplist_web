@@ -10,10 +10,10 @@ __pycache__/
 *.docx
 ~$*.docx
 
-# Admin interface (not for public repo)
-admin.html
-assets/css/admin.css
-assets/js/admin.js
+# Admin interface (for public repo - password protected via JS)
+# admin.html
+# assets/css/admin.css
+# assets/js/admin.js
 
 # Original Flask project
 app.py
