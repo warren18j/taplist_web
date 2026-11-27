@@ -334,9 +334,26 @@ p { line-height: var(--lh-relaxed); }
 
 /* Beer Image */
 .tap-image-wrapper {
+  position: relative;
   aspect-ratio: 1;
   overflow: hidden;
   background: linear-gradient(135deg, var(--color-charcoal) 0%, var(--color-charcoal-lighter) 100%);
+}
+
+/* Tap Number Label (above image, centered, small, white) */
+.tap-label {
+  position: absolute;
+  top: var(--space-2);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--color-cream);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  z-index: 2;
+  letter-spacing: 0.05em;
 }
 
 .tap-image {

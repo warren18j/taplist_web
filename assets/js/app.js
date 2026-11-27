@@ -172,11 +172,20 @@
       return card;
     }
 
-    // Tap badge
-    card.appendChild(createTapBadge(beer.tap));
+    // Beer image wrapper
+    const imageWrapper = createBeerImage(beer);
+
+    // Tap number label (above image, centered, small, white)
+    const tapLabel = document.createElement('div');
+    tapLabel.className = 'tap-label';
+    tapLabel.textContent = `TAP ${beer.tap}`;
+    tapLabel.setAttribute('aria-hidden', 'true');
+
+    // Insert label before image in the wrapper
+    imageWrapper.insertBefore(tapLabel, imageWrapper.firstChild);
 
     // Beer image
-    card.appendChild(createBeerImage(beer));
+    card.appendChild(imageWrapper);
 
     // Content wrapper
     const content = document.createElement('div');
