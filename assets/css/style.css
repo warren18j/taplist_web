@@ -268,10 +268,14 @@ p { line-height: var(--lh-relaxed); }
 
 .tap-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-6);
-  max-width: var(--container-max);
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-4);
+  max-width: 1920px;
   margin: 0 auto;
+}
+
+@media (max-width: 1600px) {
+  .tap-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 1024px) {
