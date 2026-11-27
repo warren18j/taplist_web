@@ -274,18 +274,6 @@ p { line-height: var(--lh-relaxed); }
   margin: 0 auto;
 }
 
-@media (max-width: 1600px) {
-  .tap-grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (max-width: 1024px) {
-  .tap-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 640px) {
-  .tap-grid { grid-template-columns: 1fr; }
-}
-
 /* ---- Tap Card ---- */
 .tap-card {
   position: relative;
