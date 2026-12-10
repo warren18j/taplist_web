@@ -158,31 +158,21 @@
     // Empty tap handling
     if (!beer.name || beer.name.trim() === '') {
       card.classList.add('empty');
-      card.innerHTML = `
-        <div class="empty-icon" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22V12M12 12a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/>
-          </svg>
-        </div>
-        <div class="empty-text">
-          <h4>Tap ${beer.tap}</h4>
-          <p>Available</p>
-        </div>
-      `;
+      card.innerHTML = '';
       return card;
     }
 
     // Beer image wrapper
     const imageWrapper = createBeerImage(beer);
 
-    // Tap number label (above image, centered, small, white)
+    // Tap number label (above the beer image, in the card header)
     const tapLabel = document.createElement('div');
     tapLabel.className = 'tap-label';
     tapLabel.textContent = `TAP ${beer.tap}`;
     tapLabel.setAttribute('aria-hidden', 'true');
 
-    // Insert label before image in the wrapper
-    imageWrapper.insertBefore(tapLabel, imageWrapper.firstChild);
+    // Append tap label before image so it sits above the image card section
+    card.appendChild(tapLabel);
 
     // Beer image
     card.appendChild(imageWrapper);
