@@ -2,17 +2,6 @@
   {
     "tap": 1,
     "type": "beer",
-    "name": "Coming Soon",
-    "style": "",
-    "abv": "",
-    "ibu": "",
-    "description": "",
-    "image": "",
-    "handle": ""
-  },
-  {
-    "tap": 2,
-    "type": "beer",
     "name": "Santa Paws Holiday Ale",
     "style": "Winter Seasonal Beer",
     "abv": "6.7%",
@@ -22,15 +11,26 @@
     "handle": "santapaws.png"
   },
   {
-    "tap": 3,
+    "tap": 2,
     "type": "beer",
-    "name": "Maple Imperial Brown",
+    "name": "Maple Nightfall",
     "style": "American Brown Ale",
     "abv": "6.8%",
     "ibu": "55",
     "description": "Pine, citrus, and classic hop bitterness",
     "image": "imperialbrown.png",
     "handle": "imperialbrown.png"
+  },
+  {
+    "tap": 3,
+    "type": "beer",
+    "name": "Orange Trail Honey Wheat",
+    "style": "American Wheat Beer",
+    "abv": "5.4%",
+    "ibu": "20",
+    "description": "Orange zest, honey, and refreshing wheat malt",
+    "image": "orangetrail.png",
+    "handle": "orangetrail.png"
   },
   {
     "tap": 4,
