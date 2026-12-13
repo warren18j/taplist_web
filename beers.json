@@ -35,13 +35,13 @@
   {
     "tap": 4,
     "type": "beer",
-    "name": "",
-    "style": "",
-    "abv": "",
-    "ibu": "",
-    "description": "",
-    "image": "",
-    "handle": ""
+    "name": "NITRO- Santa Paws Holiday Ale",
+    "style": "Winter Seasonal Beer",
+    "abv": "6.7%",
+    "ibu": "76",
+    "description": "Chocolate, coffee, and roasted malt flavors — served on nitro",
+    "image": "santapaws.png",
+    "handle": "santapaws.png"
   },
   {
     "tap": 5,

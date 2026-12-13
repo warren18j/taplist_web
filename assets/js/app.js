@@ -184,7 +184,21 @@
     // Name
     const name = document.createElement('h2');
     name.className = 'tap-name';
-    name.textContent = beer.name;
+
+    // Check for NITRO prefix
+    if (beer.name && beer.name.startsWith('NITRO-')) {
+      const nitroPrefix = document.createElement('span');
+      nitroPrefix.className = 'nitro-prefix';
+      nitroPrefix.textContent = 'NITRO';
+      name.appendChild(nitroPrefix);
+
+      const beerName = document.createElement('span');
+      beerName.textContent = beer.name.replace('NITRO-', '').trim();
+      name.appendChild(beerName);
+    } else {
+      name.textContent = beer.name;
+    }
+
     content.appendChild(name);
 
     // Style
